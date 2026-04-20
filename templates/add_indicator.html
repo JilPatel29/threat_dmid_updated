@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Indicators - Threat Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </div>
+            <span class="brand-text">ThreatIntel</span>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">MAIN</div>
+                <a href="/" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/threats" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                    <span>Threat Indicators</span>
+                </a>
+                <a href="/logs" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>Log Correlations</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">ANALYSIS</div>
+                <a href="/mitre" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    <span>MITRE ATT&CK</span>
+                </a>
+                <a href="/alerts" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    <span>Alerts</span>
+                </a>
+                <a href="/reports" class="nav-item">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <span>Reports</span>
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">DATA MANAGEMENT</div>
+                <a href="/add-indicator" class="nav-item active">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span>Add Indicators</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <header class="topbar">
+            <h1 class="page-title">Add Threat Indicators</h1>
+            <div class="topbar-actions">
+                <button onclick="window.location.href='/threats'" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    View All
+                </button>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div id="alertContainer"></div>
+
+            <div class="form-section">
+                <div class="form-row">
+                    <div class="card">
+                        <h2 class="card-title">Add IP Addresses</h2>
+                        <form id="ipForm" class="form-grid">
+                            <div class="form-group">
+                                <label for="ipAddresses">IP Addresses (one per line or comma-separated)</label>
+                                <textarea id="ipAddresses" placeholder="Enter IP addresses, e.g.&#10;192.168.1.1&#10;10.0.0.5&#10;203.0.113.45" required></textarea>
+                                <small style="color: var(--text-secondary);">Add multiple IP addresses, one per line or separated by commas</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                    Add IP Addresses
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">Add Domains</h2>
+                        <form id="domainForm" class="form-grid">
+                            <div class="form-group">
+                                <label for="domains">Domain Names (one per line or comma-separated)</label>
+                                <textarea id="domains" placeholder="Enter domain names, e.g.&#10;malicious-site.com&#10;phishing-domain.net&#10;evil-server.org" required></textarea>
+                                <small style="color: var(--text-secondary);">Add multiple domains, one per line or separated by commas</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                    Add Domains
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">Add File Hashes</h2>
+                        <form id="hashForm" class="form-grid">
+                            <div class="form-group">
+                                <label for="hashes">File Hashes (MD5, SHA1, SHA256 - one per line or comma-separated)</label>
+                                <textarea id="hashes" placeholder="Enter file hashes, e.g.&#10;44d88612fea8a8f36de82e1278abb02f&#10;3395856ce81f2b7382dee72602f798b642f14140&#10;275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f" required></textarea>
+                                <small style="color: var(--text-secondary);">Add multiple file hashes, one per line or separated by commas</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                    Add File Hashes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h2 class="card-title">Add URLs</h2>
+                        <form id="urlForm" class="form-grid">
+                            <div class="form-group">
+                                <label for="urls">URLs (one per line or comma-separated)</label>
+                                <textarea id="urls" placeholder="Enter URLs, e.g.&#10;http://malicious-site.com/payload&#10;https://phishing-page.net/login&#10;http://suspicious-download.org/file.exe" required></textarea>
+                                <small style="color: var(--text-secondary);">Add multiple URLs, one per line or separated by commas</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-success">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 4v16m8-8H4"/>
+                                    </svg>
+                                    Add URLs
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Quick Add Single Indicator</h2>
+                <form id="singleForm" class="form-grid">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="indicatorType">Indicator Type</label>
+                            <select id="indicatorType" required>
+                                <option value="">Select Type</option>
+                                <option value="ip">IP Address</option>
+                                <option value="domain">Domain</option>
+                                <option value="hash">File Hash</option>
+                                <option value="url">URL</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="singleIndicator">Indicator Value</label>
+                            <input type="text" id="singleIndicator" placeholder="e.g., 192.168.1.1, example.com, hash, or URL" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 4v16m8-8H4"/>
+                            </svg>
+                            Add Indicator
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Recent Activity</h2>
+                <div id="recentActivity" class="loading">
+                    Add indicators using the forms above to see activity here
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script>
+        // ── Utilities ──────────────────────────────────────────────────────────
+        function showAlert(message, type = 'success') {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    ${type === 'success'
+                        ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>'
+                        : type === 'warning'
+                        ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>'
+                        : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>'}
+                </svg>
+                <span>${message}</span>
+            `;
+            alertContainer.appendChild(alert);
+            setTimeout(() => alert.remove(), 6000);
+        }
+
+        function parseInput(input) {
+            // Split on newlines only — NOT commas, because SHA256 hashes contain no commas
+            // but user might paste comma-separated lists too, so we handle both carefully:
+            // split on newline first, then only split on comma if each piece looks non-hash-like
+            return input.split(/\n/)
+                .flatMap(line => {
+                    const trimmed = line.trim();
+                    // If this line looks like it could be multiple comma-separated short values, split it
+                    // But if it looks like a single hash (32/40/64 hex chars), keep it whole
+                    if (/^[a-fA-F0-9]{32,64}$/.test(trimmed)) return [trimmed];
+                    return trimmed.split(',').map(s => s.trim());
+                })
+                .filter(item => item.length > 0);
+        }
+
+        // ── Client-side validation helpers ─────────────────────────────────────
+        const VALIDATORS = {
+            ip: v => /^((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$/.test(v),
+            domain: v => /^(?:[a-zA-Z0-9](?:[a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/.test(v),
+            hash: v => /^[a-fA-F0-9]{32}$/.test(v) || /^[a-fA-F0-9]{40}$/.test(v) || /^[a-fA-F0-9]{64}$/.test(v),
+            url: v => /^https?:\/\/.+/.test(v),
+        };
+
+        const FORMAT_HINTS = {
+            ip:     'Must be a valid IPv4 address, e.g. 203.0.113.45',
+            domain: 'Must be a valid domain, e.g. evil.com',
+            hash:   'Must be MD5 (32 hex), SHA1 (40 hex), or SHA256 (64 hex)',
+            url:    'Must start with http:// or https://',
+        };
+
+        function validateItems(items, type) {
+            const validator = VALIDATORS[type];
+            if (!validator) return { valid: items, invalid: [] };
+            const valid = [], invalid = [];
+            items.forEach(v => (validator(v) ? valid : invalid).push(v));
+            return { valid, invalid };
+        }
+
+        // ── Shared submit handler ──────────────────────────────────────────────
+        async function submitIndicators(endpoint, payload, labelSingular, labelPlural) {
+            showLoading();
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+                const data = await response.json();
+                hideLoading();
+
+                if (!response.ok) {
+                    showAlert(`Error: ${data.error || 'Unknown error'}`, 'danger');
+                    return false;
+                }
+
+                const ingested = data.ingested || 0;
+                const submitted = Object.values(payload)[0].length;
+
+                if (ingested === 0) {
+                    showAlert(
+                        `No ${labelPlural} were added — they may already exist in the database or failed server validation.`,
+                        'warning'
+                    );
+                    return false;
+                }
+
+                const skipped = submitted - ingested;
+                let msg = `Successfully added ${ingested} ${ingested === 1 ? labelSingular : labelPlural}.`;
+                if (skipped > 0) msg += ` (${skipped} skipped — already exist or invalid format)`;
+                showAlert(msg, 'success');
+                updateRecentActivity(msg);
+                return true;
+
+            } catch (err) {
+                hideLoading();
+                showAlert(`Network error: ${err.message}`, 'danger');
+                return false;
+            }
+        }
+
+        // ── IP form ────────────────────────────────────────────────────────────
+        document.getElementById('ipForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const items = parseInput(document.getElementById('ipAddresses').value);
+            if (items.length === 0) { showAlert('Please enter at least one IP address', 'danger'); return; }
+            const { valid, invalid } = validateItems(items, 'ip');
+            if (invalid.length > 0) {
+                showAlert(`Invalid IP(s): ${invalid.join(', ')} — ${FORMAT_HINTS.ip}`, 'danger'); return;
+            }
+            const ok = await submitIndicators('/api/ingest/ip', { ip_addresses: valid }, 'IP address', 'IP addresses');
+            if (ok) document.getElementById('ipAddresses').value = '';
+        });
+
+        // ── Domain form ────────────────────────────────────────────────────────
+        document.getElementById('domainForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const items = parseInput(document.getElementById('domains').value);
+            if (items.length === 0) { showAlert('Please enter at least one domain', 'danger'); return; }
+            const { valid, invalid } = validateItems(items, 'domain');
+            if (invalid.length > 0) {
+                showAlert(`Invalid domain(s): ${invalid.join(', ')} — ${FORMAT_HINTS.domain}`, 'danger'); return;
+            }
+            const ok = await submitIndicators('/api/ingest/domain', { domains: valid }, 'domain', 'domains');
+            if (ok) document.getElementById('domains').value = '';
+        });
+
+        // ── Hash form ──────────────────────────────────────────────────────────
+        document.getElementById('hashForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const items = parseInput(document.getElementById('hashes').value);
+            if (items.length === 0) { showAlert('Please enter at least one file hash', 'danger'); return; }
+            const { valid, invalid } = validateItems(items, 'hash');
+            if (invalid.length > 0) {
+                showAlert(
+                    `Invalid hash(es): ${invalid.map(h => h.length > 20 ? h.slice(0,20)+'...' : h).join(', ')}<br>` +
+                    `${FORMAT_HINTS.hash}`,
+                    'danger'
+                );
+                return;
+            }
+            const ok = await submitIndicators('/api/ingest/hash', { hashes: valid }, 'file hash', 'file hashes');
+            if (ok) document.getElementById('hashes').value = '';
+        });
+
+        // ── URL form ───────────────────────────────────────────────────────────
+        document.getElementById('urlForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const items = parseInput(document.getElementById('urls').value);
+            if (items.length === 0) { showAlert('Please enter at least one URL', 'danger'); return; }
+            const { valid, invalid } = validateItems(items, 'url');
+            if (invalid.length > 0) {
+                showAlert(`Invalid URL(s): ${invalid.join(', ')} — ${FORMAT_HINTS.url}`, 'danger'); return;
+            }
+            const ok = await submitIndicators('/api/ingest/url', { urls: valid }, 'URL', 'URLs');
+            if (ok) document.getElementById('urls').value = '';
+        });
+
+        // ── Quick Add single form ──────────────────────────────────────────────
+        document.getElementById('singleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const type = document.getElementById('indicatorType').value;
+            const raw   = document.getElementById('singleIndicator').value.trim();
+            if (!type || !raw) { showAlert('Please fill in all fields', 'danger'); return; }
+
+            const validator = VALIDATORS[type];
+            if (validator && !validator(raw)) {
+                showAlert(`Invalid ${type}: ${raw}<br>${FORMAT_HINTS[type]}`, 'danger');
+                return;
+            }
+
+            const endpointMap = {
+                ip:     ['/api/ingest/ip',     { ip_addresses: [raw] }, 'IP address',  'IP addresses'],
+                domain: ['/api/ingest/domain',  { domains: [raw] },     'domain',       'domains'],
+                hash:   ['/api/ingest/hash',    { hashes: [raw] },      'file hash',    'file hashes'],
+                url:    ['/api/ingest/url',     { urls: [raw] },        'URL',          'URLs'],
+            };
+            const [endpoint, payload, singular, plural] = endpointMap[type];
+            const ok = await submitIndicators(endpoint, payload, singular, plural);
+            if (ok) {
+                document.getElementById('singleIndicator').value = '';
+                document.getElementById('indicatorType').value = '';
+            }
+        });
+
+        // ── Recent activity log ────────────────────────────────────────────────
+        let activityLog = [];
+        function updateRecentActivity(message) {
+            const ts = new Date().toLocaleTimeString();
+            activityLog.unshift(`[${ts}] ${message}`);
+            if (activityLog.length > 10) activityLog = activityLog.slice(0, 10);
+            const container = document.getElementById('recentActivity');
+            container.innerHTML = activityLog.map(log =>
+                `<div style="padding: 0.75rem; border-bottom: 1px solid var(--gray-200); font-weight: 500;">${log}</div>`
+            ).join('');
+        }
+    </script>
+</body>
+</html>

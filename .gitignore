@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Database (auto-created at runtime)
+data/threat_intel.db
+data/*.db
+
+# Logs (runtime-generated)
+logs/uploaded_logs.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Virtual envs
+venv/
+env/
+.venv/
